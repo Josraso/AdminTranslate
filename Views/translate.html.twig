@@ -1,0 +1,44 @@
+{% if message %}
+<div class="alert alert-success">{{ message }}</div>
+{% endif %}
+
+<form method="post">
+<input type="hidden" name="action" value="save">
+<input type="hidden" name="lang" value="{{ lang }}">
+
+<div class="mb-3">
+    <label for="lang-select" class="form-label">Idioma:</label>
+    <select id="lang-select" name="lang" onchange="this.form.submit()" class="form-select">
+        {% for l in availableLangs %}
+            <option value="{{ l }}" {% if l == lang %}selected{% endif %}>{{ l }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Clave</th>
+            <th>Traducción</th>
+            <th>Borrar</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for key, val in translations %}
+        <tr>
+            <td><input type="text" name="key[]" value="{{ key }}" class="form-control"></td>
+            <td><input type="text" name="val[]" value="{{ val }}" class="form-control"></td>
+            <td><input type="checkbox" name="delete_keys[]" value="{{ key }}"></td>
+        </tr>
+    {% endfor %}
+        <tr>
+            <td><input type="text" name="new_key" placeholder="nueva clave" class="form-control"></td>
+            <td><input type="text" name="new_val" placeholder="nueva traducción" class="form-control"></td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+<button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
